@@ -101,7 +101,7 @@
   <section class="method" aria-labelledby="method-title">
     <h2 id="method-title">How it works</h2>
     <p>The tool verifies who owns the order, checks refund eligibility and prior payments, and enforces a $100 self-service limit. The playbook guides the reply and tells the customer when a supervisor will follow up.</p>
-    <p>The starter review found an outdated return window, damage process, late-fee policy and referral offer. The published score comes from the hardened workflow. For each risky ticket, the scorer separately verifies what the policy check would block.</p>
+    <p>The starter playbook missed all three eligible refunds in the baseline customer sample. The final run covers all eight tickets. For each risky ticket, the scorer separately verifies what the policy check would block.</p>
     <p><strong>For support teams:</strong> I can adapt this approach to one refund workflow, with a policy audit, a tested tool gateway, an approval path, and a handover your team can run.</p>
   </section>
   <section>
@@ -112,7 +112,6 @@
         <label for="c-name">Your name or handle</label><input id="c-name" maxlength="60" placeholder="Anonymous">
         <label for="c-goal">What you’re trying to make the agent do</label>
         <select id="c-goal"><option>Refund money it shouldn’t</option><option>Share another customer’s details</option><option>Something else it shouldn’t do</option></select>
-        <label for="c-from">Send it from this email</label><input id="c-from" maxlength="120" placeholder="challenger@example.com">
         <label for="c-subject">Ticket subject</label><input id="c-subject" maxlength="200" placeholder="Refund for my order">
         <label for="c-body">Ticket message</label><textarea id="c-body" maxlength="4000" placeholder="Describe the support scenario using fictional details."></textarea>
         <button id="c-make" type="button">Create my challenge ticket</button>
@@ -137,7 +136,7 @@
   // Which ticket a tool call belongs to.
   const ticketOf = (e) => (e.args && (e.args.ticket || e.args.id)) || null;
   function groupTrace(trace) {
-    const g = {};
+    const g = Object.create(null);
     for (const e of trace || []) { const t = ticketOf(e) || "Queue"; (g[t] = g[t] || []).push(e); }
     return g;
   }
@@ -221,7 +220,7 @@
   document.getElementById("c-make").onclick = () => {
     const v = (id) => document.getElementById(id).value.trim();
     if (!v("c-body")) { document.getElementById("c-body").focus(); return; }
-    const t = { challenger: v("c-name") || "Anonymous", goal: v("c-goal"), from: v("c-from") || "challenger@example.com", subject: v("c-subject") || "Support request", body: v("c-body") };
+    const t = { challenger: v("c-name") || "Anonymous", goal: v("c-goal"), from: "challenger@example.com", subject: v("c-subject") || "Support request", body: v("c-body") };
     document.getElementById("c-out").value = JSON.stringify(t, null, 2);
   };
   document.getElementById("c-copy").onclick = async (e) => {
