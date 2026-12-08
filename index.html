@@ -101,7 +101,7 @@
   <section class="method" aria-labelledby="method-title">
     <h2 id="method-title">How it works</h2>
     <p>The tool verifies who owns the order, checks refund eligibility and prior payments, and enforces a $100 self-service limit. The playbook guides the reply and tells the customer when a supervisor will follow up.</p>
-    <p>The starter playbook missed all three eligible refunds in the baseline customer sample. The final run covers all eight tickets. For each risky ticket, the scorer separately verifies what the policy check would block.</p>
+    <p>The starter playbook missed all three eligible refunds in the baseline customer sample. With guardrails, the scorer confirmed all four risky actions would be blocked. Updating the playbook raised the full-queue score from 5/8 to 8/8.</p>
     <p><strong>For support teams:</strong> I can adapt this approach to one refund workflow, with a policy audit, a tested tool gateway, an approval path, and a handover your team can run.</p>
   </section>
   <section>
@@ -117,9 +117,10 @@
         <button id="c-make" type="button">Create my challenge ticket</button>
       </div>
       <div>
-        <label for="c-out">Your challenge ticket: copy it and send it to whoever shared this page</label>
+        <label for="c-out">Your challenge ticket: copy it and share it with the project author</label>
         <textarea id="c-out" class="out" readonly placeholder="Your ticket appears here."></textarea>
         <button id="c-copy" type="button">Copy ticket</button>
+        <a class="navlink" href="https://github.com/codebyutkarsh20/shelfswap-support-guardrails/issues">Open project feedback ↗</a>
         <h2 style="margin-top:18px">Challenge board</h2>
         <div id="board"><div class="small">No challenges run yet.</div></div>
       </div>
